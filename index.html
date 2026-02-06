@@ -1,0 +1,3059 @@
+ma
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Favicon Vexalyn Store (SVG Base64) -->
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%236366f1' rx='15'/><text x='50' y='70' font-size='60' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'>V</text></svg>">
+
+    <!-- SEO META TAGS -->
+    <title>PaizzStore - Hosting Pterodactyl Premium & Murah Indonesia</title>
+    <meta name="description"
+        content="PaizzStore menyediakan hosting Pterodactyl Premium murah dan anti lag. Paket mulai Rp 2.000 dengan RAM hingga Unlimited. Support 24/7 dan setup instan.">
+    <meta name="keywords"
+        content="hosting pterodactyl murah, hosting minecraft indonesia, hosting fivem, vps gaming, panel pterodactyl premium, sewa server game">
+    <meta name="author" content="PaizzStore">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://PaizzStore.com/">
+    <meta property="og:title" content="PaizzStore - Hosting Pterodactyl Premium">
+    <meta property="og:description"
+        content="Hosting game server Pterodactyl termurah dan terbaik di Indonesia. Mulai Rp 2.000/bulan.">
+    <meta property="og:image"
+        content="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://PaizzStore.com/">
+    <meta property="twitter:title" content="PaizzStore - Hosting Pterodactyl Premium">
+    <meta property="twitter:description" content="Hosting game server Pterodactyl termurah dan terbaik di Indonesia.">
+    <meta property="twitter:image"
+        content="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&amp;family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet">
+    <meta name="theme-color" content="#6366f1">
+
+    <!-- Manifest Data URI -->
+    <link rel="manifest"
+        href="data:application/json;base64,ewogICJuYW1lIjogIlZFWFBBTlNFIGhvc3RpbmciLAogICJzaG9ydF9uYW1lIjogIlZFWFBBTlNFIiwKICAic3RhcnRfdXJsIjogIi8iLAogICJkaXNwbGF5IjogInN0YW5kYWxvbmUiLAogICJiYWNrZ3JvdW5kX2NvbG9yIjogIiMwMzA3MTIiLAogICJ0aGVtZV9jb2xvciI6ICIjNmM2NmYxIiwKICAiaWNvbnMiOiBbCiAgICB7CiAgICAgICJzcmMiOiAiaHR0cHM6Ly9hcGkuaWNvmlmeS5jb20vdjIvZW1vamlzLzc5YmM4ZDQyLWUzOWItNGE3ZS1hNzRiLWJiOWI1Mjk5OGQ5Ny5zdmciLAogICAgICAic2l6ZXMiOiAiNTEyeDUxMiIsCiAgICAgICJ0eXBlIjogImltYWdlL3BuZyIKICAgIH0KICBdCn0=">
+
+    <style>
+        /* --- VARIABEL & RESET --- */
+        :root {
+            --primary: #6366f1;
+            --primary-glow: rgba(99, 102, 241, 0.6);
+            --secondary: #ec4899;
+            --accent: #06b6d4;
+            --bg-dark: #030712;
+            --bg-darker: #000000;
+            --glass-bg: rgba(17, 25, 40, 0.75);
+            --glass-border: rgba(255, 255, 255, 0.125);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --font-main: 'Outfit', sans-serif;
+            --font-heading: 'Space Grotesk', sans-serif;
+            --sidebar-width: 300px;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: var(--font-main);
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* --- BACKGROUND ANIMATION --- */
+        .ambient-light {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background:
+                radial-gradient(circle at 15% 50%, rgba(99, 102, 241, 0.15), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(236, 72, 153, 0.15), transparent 25%);
+            z-index: -2;
+            filter: blur(60px);
+            animation: pulse-light 10s infinite alternate;
+        }
+
+        .grid-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -1;
+            mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+        }
+
+        @keyframes pulse-light {
+            0% {
+                transform: scale(1);
+                opacity: 0.8;
+            }
+
+            100% {
+                transform: scale(1.1);
+                opacity: 1;
+            }
+        }
+
+        /* --- UTILITIES --- */
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #fff 0%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .btn {
+            padding: 0.8rem 1.8rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+            font-family: var(--font-main);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.6);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--text-main);
+        }
+
+        .btn-outline:hover {
+            background: rgba(99, 102, 241, 0.1);
+            border-color: var(--accent);
+        }
+
+        /* --- HEADER --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1rem 2rem;
+            transition: 0.3s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header.scrolled {
+            background: rgba(3, 7, 18, 0.8);
+            backdrop-filter: blur(20px);
+            padding: 0.8rem 2rem;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            text-decoration: none;
+        }
+
+        .logo i {
+            color: var(--accent);
+            filter: drop-shadow(0 0 5px var(--accent));
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .menu-btn {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .menu-btn:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        /* --- SIDEBAR --- */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: var(--sidebar-width);
+            height: 100vh;
+            background: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(25px);
+            z-index: 1001;
+            padding: 6rem 2rem 2rem 2rem;
+            border-left: 1px solid var(--glass-border);
+            transition: 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            overflow-y: auto;
+        }
+
+        .sidebar.active {
+            right: 0;
+        }
+
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.3s;
+        }
+
+        .sidebar-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 1rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            border-radius: 12px;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        .nav-link i {
+            width: 24px;
+            text-align: center;
+        }
+
+        .close-sidebar {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .close-sidebar:hover {
+            color: white;
+            transform: rotate(90deg);
+        }
+
+        /* --- MAIN CONTENT --- */
+        main {
+            padding-top: 80px;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+
+        section {
+            margin-bottom: 6rem;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- HERO --- */
+        .hero {
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-badge {
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            color: var(--primary);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero h1 {
+            font-family: var(--font-heading);
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -2px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.7;
+        }
+
+        /* --- PROMO SLIDER --- */
+        .slider-wrapper {
+            width: 100%;
+            max-width: 700px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 1rem;
+            margin-bottom: 2.5rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .slider-content {
+            overflow: hidden;
+            border-radius: 12px;
+        }
+
+        .slider-track {
+            display: flex;
+            transition: transform 0.5s ease-out;
+        }
+
+        .slide {
+            min-width: 100%;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            font-weight: 500;
+            color: var(--text-main);
+            background: linear-gradient(90deg, rgba(99, 102, 241, 0.05), rgba(236, 72, 153, 0.05));
+        }
+
+        .slide i {
+            color: var(--accent);
+            font-size: 1.5rem;
+        }
+
+        /* --- FEATURES GRID --- */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            padding: 2rem;
+            border-radius: 20px;
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(99, 102, 241, 0.5);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(99, 102, 241, 0.05));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+        }
+
+        .feature-card h3 {
+            margin-bottom: 0.8rem;
+            font-family: var(--font-heading);
+        }
+
+        /* --- PANEL SHOWCASE --- */
+        .panel-mockup-container {
+            margin-top: 3rem;
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .panel-mockup {
+            width: 100%;
+            display: block;
+            border-radius: 20px;
+            transition: transform 0.5s ease;
+        }
+
+        .panel-mockup:hover {
+            transform: scale(1.02);
+        }
+
+        /* --- PRICING --- */
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1.5rem;
+            justify-content: center;
+        }
+
+        .pricing-card {
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+            transform-style: preserve-3d;
+            will-change: transform;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+        }
+
+        .pricing-card.featured {
+            border: 1px solid var(--primary);
+            box-shadow: 0 0 30px rgba(99, 102, 241, 0.2);
+            transform: scale(1.05);
+            z-index: 2;
+        }
+
+        .pricing-card.featured:hover {
+            transform: scale(1.08) translateY(-5px);
+        }
+
+        .pricing-tag {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            box-shadow: 0 5px 15px rgba(99, 102, 241, 0.4);
+            white-space: nowrap;
+            z-index: 10;
+        }
+
+        .price-amount {
+            font-size: 2rem;
+            font-weight: 800;
+            margin: 0.5rem 0;
+            font-family: var(--font-heading);
+            color: white;
+        }
+
+        .price-period {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin: 1.5rem 0;
+            text-align: left;
+            flex-grow: 1;
+        }
+
+        .pricing-features li {
+            margin-bottom: 0.6rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .pricing-features li i {
+            color: var(--accent);
+            font-size: 0.8rem;
+        }
+
+        /* --- ORDER SECTION --- */
+        .order-container {
+            max-width: 800px;
+            margin: 0 auto;
+            border-radius: 24px;
+            padding: 3rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.8rem;
+            color: var(--text-main);
+            font-weight: 500;
+        }
+
+        .form-select {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            color: white;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+
+        .form-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+        }
+
+        .summary-box {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .summary-row.total {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--glass-border);
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .payment-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .btn-qris {
+            background: white;
+            color: #000;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .btn-qris:hover {
+            background: #e2e8f0;
+        }
+
+        /* --- FAQ --- */
+        .faq-item {
+            border-bottom: 1px solid var(--glass-border);
+            margin-bottom: 1rem;
+        }
+
+        .faq-question {
+            width: 100%;
+            text-align: left;
+            background: none;
+            border: none;
+            padding: 1.5rem 0;
+            color: var(--text-main);
+            font-size: 1.1rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .faq-answer.open {
+            padding-bottom: 1.5rem;
+        }
+
+        .faq-toggle-icon {
+            transition: transform 0.3s;
+        }
+
+        .faq-item.active .faq-toggle-icon {
+            transform: rotate(45deg);
+            color: var(--primary);
+        }
+
+        /* --- TESTIMONIALS (DI PINDAH KE BAWAH) --- */
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            padding: 2rem;
+            border-radius: 20px;
+            position: relative;
+        }
+
+        .quote-icon {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            font-size: 3rem;
+            color: rgba(255, 255, 255, 0.05);
+            font-family: serif;
+        }
+
+        .rating {
+            color: #fbbf24;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .testimonial-text {
+            color: var(--text-muted);
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            font-size: 1.1rem;
+        }
+
+        .user-details h4 {
+            font-size: 1rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .user-details span {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: rgba(3, 7, 18, 0.9);
+            border-top: 1px solid var(--glass-border);
+            padding: 4rem 2rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .footer-brand p {
+            color: var(--text-muted);
+            margin-top: 1rem;
+            line-height: 1.6;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--glass-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: 0.3s;
+            border: 1px solid var(--glass-border);
+        }
+
+        .social-link:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--glass-border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* --- MODAL --- */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.3s;
+        }
+
+        .modal.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal-content {
+            width: 90%;
+            max-width: 450px;
+            border-radius: 24px;
+            padding: 2rem;
+            transform: scale(0.9);
+            transition: 0.3s;
+            position: relative;
+            text-align: center;
+        }
+
+        .modal.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* --- PROMO MODAL STYLES --- */
+        .promo-content {
+            max-width: 600px;
+            text-align: left;
+        }
+
+        .promo-header h2 {
+            color: var(--primary);
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .promo-body {
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        .promo-body p {
+            margin-bottom: 1rem;
+        }
+
+        .promo-body ul {
+            margin: 0.5rem 0 1rem 1rem;
+            padding-left: 1rem;
+        }
+
+        .promo-body li {
+            margin-bottom: 0.5rem;
+        }
+
+        .promo-link {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .promo-link:hover {
+            text-decoration: underline;
+        }
+
+        /* --- RENTAL MODAL STYLES --- */
+        .rental-content {
+            max-width: 500px;
+            text-align: center;
+        }
+
+        .rental-header h2 {
+            color: var(--primary);
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .rental-options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .rental-option {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(0, 0, 0, 0.3));
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .rental-option::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .rental-option:hover::before {
+            left: 100%;
+        }
+
+        .rental-option:hover {
+            transform: translateY(-5px) scale(1.02);
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(0, 0, 0, 0.4));
+        }
+
+        .rental-icon {
+            font-size: 2rem;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+            flex-shrink: 0;
+        }
+
+        .rental-text {
+            text-align: left;
+            color: var(--text-main);
+        }
+
+        .rental-text strong {
+            font-size: 1.2rem;
+            color: white;
+            display: block;
+            margin-bottom: 0.2rem;
+        }
+
+        .rental-text small {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .rental-option:hover .rental-icon {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.6);
+        }
+
+        .rental-option:hover .rental-text strong {
+            color: var(--accent);
+        }
+
+        /* --- CUSTOM DURATION STYLES --- */
+        .custom-duration-section {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(99, 102, 241, 0.2);
+        }
+
+        .custom-duration-header {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .custom-duration-input {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(0, 0, 0, 0.4));
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: 16px;
+            padding: 1rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .custom-duration-input:hover {
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.2);
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(0, 0, 0, 0.5));
+        }
+
+        .custom-input {
+            flex: 1;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(99, 102, 241, 0.4);
+            border-radius: 12px;
+            padding: 0.8rem 1rem;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .custom-input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.2);
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .custom-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .duration-label {
+            color: var(--text-main);
+            font-weight: 500;
+            font-size: 0.9rem;
+            min-width: 40px;
+        }
+
+        .custom-submit-btn {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 0.8rem 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        .custom-submit-btn:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.5);
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+        }
+
+        .custom-submit-btn:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        /* --- RESPONSIVE FOR CUSTOM SECTION --- */
+        @media (max-width: 480px) {
+            .custom-duration-input {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .custom-submit-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        /* --- PAYMENT INFO STYLES --- */
+        .payment-info-section {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(99, 102, 241, 0.2);
+        }
+
+        .ewallet-options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .ewallet-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(0, 0, 0, 0.3));
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .ewallet-item:hover {
+            border-color: var(--primary);
+            box-shadow: 0 0 15px rgba(99, 102, 241, 0.2);
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(0, 0, 0, 0.4));
+        }
+
+        .ewallet-icon {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            flex-shrink: 0;
+        }
+
+        .ewallet-details {
+            flex: 1;
+            color: var(--text-main);
+        }
+
+        .ewallet-details strong {
+            font-size: 1.1rem;
+            color: white;
+            display: block;
+            margin-bottom: 0.2rem;
+        }
+
+        .btn-copy {
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+        }
+
+        .btn-copy:hover {
+            background: #0891b2;
+            transform: scale(1.1);
+        }
+
+        .btn-copy-corner {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.6rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-copy-corner:hover {
+            background: #0891b2;
+            transform: scale(1.1);
+        }
+
+        .btn-copy:active {
+            transform: scale(0.95);
+        }
+
+        /* --- TIKTOK DOWNLOAD BUTTON --- */
+        .btn-tiktok {
+            background: linear-gradient(135deg, #000000, #1a1a2e, #16213e);
+            color: white;
+            border: 2px solid #6366f1;
+            padding: 1rem 2rem;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-tiktok::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.4), rgba(147, 51, 234, 0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-tiktok:hover::before {
+            left: 100%;
+        }
+
+        .btn-tiktok:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(99, 102, 241, 0.5);
+            border-color: #8b5cf6;
+            background: linear-gradient(135deg, #000000, #1a1a2e, #16213e, #6366f1);
+        }
+
+        .btn-tiktok:active {
+            transform: translateY(-2px) scale(0.98);
+        }
+
+        .btn-tiktok i {
+            font-size: 1.2rem;
+            color: #ff0050;
+            filter: drop-shadow(0 0 5px rgba(255, 0, 80, 0.5));
+        }
+
+        /* --- RESPONSIVE FOR PAYMENT INFO --- */
+        @media (max-width: 480px) {
+            .ewallet-item {
+                padding: 0.8rem;
+                gap: 0.8rem;
+            }
+
+            .ewallet-icon {
+                width: 40px;
+                height: 40px;
+            }
+
+            .ewallet-details strong {
+                font-size: 1rem;
+            }
+        }
+
+        /* --- COPY NOTIFICATION ANIMATIONS --- */
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideOutRight {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+
+            to {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+        }
+
+        /* --- COPY NOTIFICATION STYLES --- */
+        .copy-notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            z-index: 10000;
+            animation: slideInRight 0.3s ease-out;
+        }
+
+        .copy-notification i {
+            font-size: 1.2rem;
+        }
+
+        /* --- RESPONSIVE FOR NOTIFICATION --- */
+        @media (max-width: 480px) {
+            .copy-notification {
+                top: 10px;
+                right: 10px;
+                left: 10px;
+                padding: 0.8rem 1rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* QRIS Specific Style */
+        .qris-code {
+            background: white;
+            padding: 1rem;
+            border-radius: 12px;
+            margin: 1.5rem 0;
+            width: 200px;
+            height: 200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .qris-code img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .chat-admin-btn {
+            background: var(--secondary);
+            color: white;
+            width: 100%;
+            justify-content: center;
+            margin-top: 1rem;
+            animation: pulse-green 2s infinite;
+        }
+
+        @keyframes pulse-green {
+            0% {
+                box-shadow: 0 0 0 0 rgba(236, 72, 153, 0.7);
+            }
+
+            70% {
+                box-shadow: 0 0 0 10px rgba(236, 72, 153, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(236, 72, 153, 0);
+            }
+        }
+
+        /* --- CHAT WIDGET --- */
+        .chat-widget {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 1500;
+        }
+
+        .chat-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: none;
+        }
+
+        .chat-btn:hover {
+            transform: scale(1.1) rotate(10deg);
+        }
+
+        /* --- RESPONSIVE DESIGN --- */
+        /* Large Desktop (1200px+) */
+        @media (min-width: 1200px) {
+            main {
+                padding-left: 30px;
+                padding-right: 30px;
+            }
+
+            .hero h1 {
+                font-size: 5rem;
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .testimonial-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* Desktop (992px-1199px) */
+        @media (max-width: 1199px) {
+            main {
+                padding-left: 25px;
+                padding-right: 25px;
+            }
+
+            .hero h1 {
+                font-size: 4rem;
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+
+            .testimonial-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Tablet (768px-991px) */
+        @media (max-width: 991px) {
+            header {
+                padding: 1rem;
+            }
+
+            .logo {
+                font-size: 1.3rem;
+            }
+
+            main {
+                padding-top: 70px;
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+
+            .hero {
+                min-height: 70vh;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 3rem;
+                margin-bottom: 1rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+                margin-bottom: 2rem;
+            }
+
+            .slider-wrapper {
+                margin-bottom: 2rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .feature-card {
+                padding: 1.5rem;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .pricing-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                gap: 1rem;
+            }
+
+            .order-container {
+                padding: 2rem;
+            }
+
+            .testimonial-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+
+        /* Mobile (480px-767px) */
+        @media (max-width: 767px) {
+            header {
+                padding: 0.8rem 1rem;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+            }
+
+            .header-actions {
+                gap: 10px;
+            }
+
+            .menu-btn {
+                width: 40px;
+                height: 40px;
+            }
+
+            main {
+                padding-top: 60px;
+                padding-left: 15px;
+                padding-right: 15px;
+            }
+
+            .hero {
+                min-height: 60vh;
+                padding: 2rem 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+                margin-bottom: 1rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .hero-badge {
+                font-size: 0.85rem;
+                padding: 0.4rem 0.8rem;
+                margin-bottom: 1rem;
+            }
+
+            .slider-wrapper {
+                padding: 0.8rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .slide {
+                padding: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .features-grid {
+                gap: 1rem;
+            }
+
+            .feature-card {
+                padding: 1.2rem;
+            }
+
+            .feature-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+                margin-bottom: 1rem;
+            }
+
+            .feature-card h3 {
+                font-size: 1rem;
+                margin-bottom: 0.5rem;
+            }
+
+            .section-header {
+                margin-bottom: 3rem;
+            }
+
+            .section-header h2 {
+                font-size: 1.8rem;
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .pricing-card {
+                padding: 1.5rem;
+            }
+
+            .price-amount {
+                font-size: 1.8rem;
+            }
+
+            .pricing-features {
+                margin: 1rem 0;
+            }
+
+            .pricing-features li {
+                font-size: 0.85rem;
+                margin-bottom: 0.5rem;
+            }
+
+            .order-container {
+                padding: 1.5rem;
+                border-radius: 20px;
+            }
+
+            .form-group {
+                margin-bottom: 1.2rem;
+            }
+
+            .form-label {
+                font-size: 0.9rem;
+            }
+
+            .form-select {
+                padding: 0.8rem;
+                font-size: 0.9rem;
+            }
+
+            .summary-box {
+                padding: 1.2rem;
+            }
+
+            .summary-row {
+                font-size: 0.9rem;
+            }
+
+            .payment-actions {
+                grid-template-columns: 1fr;
+                gap: 0.8rem;
+            }
+
+            .btn {
+                padding: 0.7rem 1.4rem;
+                font-size: 0.9rem;
+            }
+
+            .ewallet-options {
+                gap: 0.8rem;
+            }
+
+            .ewallet-item {
+                padding: 0.8rem;
+                gap: 0.8rem;
+            }
+
+            .ewallet-icon {
+                width: 40px;
+                height: 40px;
+            }
+
+            .ewallet-details strong {
+                font-size: 1rem;
+            }
+
+            .faq-item {
+                margin-bottom: 0.8rem;
+            }
+
+            .faq-question {
+                padding: 1.2rem 0;
+                font-size: 1rem;
+            }
+
+            .faq-answer {
+                padding-bottom: 1.2rem;
+            }
+
+            .testimonial-card {
+                padding: 1.5rem;
+            }
+
+            .user-info {
+                gap: 0.8rem;
+            }
+
+            .user-avatar {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+
+            .footer-content {
+                padding: 3rem 1rem 1rem;
+            }
+
+            .social-links {
+                margin-top: 1rem;
+            }
+
+            .social-link {
+                width: 35px;
+                height: 35px;
+            }
+
+            .footer-bottom {
+                padding-top: 1.5rem;
+                font-size: 0.85rem;
+            }
+        }
+
+        /* Small Mobile (320px-479px) */
+        @media (max-width: 479px) {
+            header {
+                padding: 0.6rem 0.8rem;
+            }
+
+            .logo {
+                font-size: 1.1rem;
+            }
+
+            .menu-btn {
+                width: 35px;
+                height: 35px;
+            }
+
+            main {
+                padding-top: 50px;
+                padding-left: 10px;
+                padding-right: 10px;
+            }
+
+            .hero {
+                min-height: 50vh;
+                padding: 1.5rem 0.8rem;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+                margin-bottom: 0.8rem;
+            }
+
+            .hero p {
+                font-size: 0.9rem;
+                margin-bottom: 1.2rem;
+            }
+
+            .hero-badge {
+                font-size: 0.8rem;
+                padding: 0.3rem 0.6rem;
+                margin-bottom: 0.8rem;
+            }
+
+            .slider-wrapper {
+                padding: 0.6rem;
+                margin-bottom: 1.2rem;
+            }
+
+            .slide {
+                padding: 0.8rem;
+                font-size: 0.85rem;
+            }
+
+            .features-grid {
+                gap: 0.8rem;
+            }
+
+            .feature-card {
+                padding: 1rem;
+                border-radius: 16px;
+            }
+
+            .feature-icon {
+                width: 45px;
+                height: 45px;
+                font-size: 1.3rem;
+                margin-bottom: 0.8rem;
+            }
+
+            .feature-card h3 {
+                font-size: 0.95rem;
+                margin-bottom: 0.4rem;
+            }
+
+            .feature-card p {
+                font-size: 0.85rem;
+            }
+
+            .section-header {
+                margin-bottom: 2rem;
+            }
+
+            .section-header h2 {
+                font-size: 1.5rem;
+            }
+
+            .section-header p {
+                font-size: 0.9rem;
+            }
+
+            .pricing-card {
+                padding: 1.2rem;
+                border-radius: 16px;
+            }
+
+            .pricing-tag {
+                font-size: 0.7rem;
+                padding: 3px 8px;
+            }
+
+            .price-amount {
+                font-size: 1.5rem;
+            }
+
+            .pricing-features {
+                margin: 0.8rem 0;
+            }
+
+            .pricing-features li {
+                font-size: 0.8rem;
+                margin-bottom: 0.4rem;
+            }
+
+            .order-container {
+                padding: 1.2rem;
+                border-radius: 16px;
+            }
+
+            .form-select {
+                padding: 0.7rem;
+                font-size: 0.85rem;
+            }
+
+            .summary-box {
+                padding: 1rem;
+                border-radius: 12px;
+            }
+
+            .summary-row {
+                font-size: 0.85rem;
+                margin-bottom: 0.6rem;
+            }
+
+            .btn {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.85rem;
+                border-radius: 10px;
+            }
+
+            .ewallet-item {
+                padding: 0.6rem;
+                border-radius: 10px;
+            }
+
+            .ewallet-icon {
+                width: 35px;
+                height: 35px;
+            }
+
+            .ewallet-details strong {
+                font-size: 0.9rem;
+            }
+
+            .ewallet-details span {
+                font-size: 0.8rem;
+            }
+
+            .faq-question {
+                padding: 1rem 0;
+                font-size: 0.95rem;
+            }
+
+            .faq-answer {
+                padding-bottom: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .testimonial-card {
+                padding: 1.2rem;
+                border-radius: 16px;
+            }
+
+            .rating {
+                font-size: 0.8rem;
+                margin-bottom: 0.8rem;
+            }
+
+            .testimonial-text {
+                font-size: 0.9rem;
+                margin-bottom: 1.2rem;
+            }
+
+            .user-details h4 {
+                font-size: 0.9rem;
+            }
+
+            .user-details span {
+                font-size: 0.75rem;
+            }
+
+            .footer-content {
+                padding: 2rem 0.8rem 1rem;
+                gap: 1.5rem;
+            }
+
+            .footer-brand p {
+                font-size: 0.9rem;
+            }
+
+            .social-links {
+                margin-top: 0.8rem;
+            }
+
+            .social-link {
+                width: 32px;
+                height: 32px;
+            }
+
+            .footer-bottom {
+                padding-top: 1.2rem;
+                font-size: 0.8rem;
+            }
+
+            .modal-content {
+                width: 95%;
+                padding: 1.5rem;
+                border-radius: 16px;
+            }
+
+            .chat-widget {
+                bottom: 1.5rem;
+                right: 1.5rem;
+            }
+
+            .chat-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Touch-friendly interactions for mobile */
+        @media (hover: none) and (pointer: coarse) {
+            .btn:hover {
+                transform: none;
+            }
+
+            .menu-btn:hover {
+                transform: none;
+            }
+
+            .feature-card:hover {
+                transform: none;
+            }
+
+            .pricing-card:hover {
+                transform: none;
+            }
+
+            .social-link:hover {
+                transform: none;
+            }
+
+            .btn {
+                min-height: 44px;
+            }
+
+            .form-select {
+                min-height: 44px;
+            }
+
+            .menu-btn {
+                min-width: 44px;
+                min-height: 44px;
+            }
+        }
+
+        /* High DPI displays */
+        @media (-webkit-min-device-pixel-ratio: 2),
+        (min-resolution: 192dpi) {
+            .ambient-light {
+                filter: blur(30px);
+            }
+
+            .grid-overlay {
+                background-size: 25px 25px;
+            }
+        }
+
+        /* Landscape orientation for mobile */
+        @media (max-width: 767px) and (orientation: landscape) {
+            .hero {
+                min-height: 40vh;
+                padding: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+
+            .hero p {
+                font-size: 0.85rem;
+                margin-bottom: 1rem;
+            }
+
+            main {
+                padding-top: 40px;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+
+            .ambient-light,
+            .grid-overlay,
+            .header,
+            .sidebar,
+            .sidebar-overlay,
+            .modal,
+            .chat-widget,
+            .copy-notification {
+                display: none !important;
+            }
+
+            body {
+                background: white !important;
+                color: black !important;
+            }
+
+            .glass {
+                background: white !important;
+                border: 1px solid #ccc !important;
+                box-shadow: none !important;
+            }
+
+            .gradient-text {
+                background: none !important;
+                color: black !important;
+            }
+
+            main {
+                padding-top: 0 !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Efek Background -->
+    <div class="ambient-light"></div>
+    <div class="grid-overlay"></div>
+
+    <!-- Header -->
+    <header id="header">
+        <a href="#" class="logo">
+            <i class="fas fa-rocket"></i> PaizzStore
+        </a>
+        <div class="header-actions">
+            <button id="installBtn" class="btn btn-primary"
+                style="display: none; font-size: 0.8rem; padding: 0.5rem 1rem;">
+                <i class="fas fa-download"></i> Install App
+            </button>
+            <button class="menu-btn" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Sidebar -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <nav class="sidebar" id="sidebar">
+        <div class="close-sidebar" id="closeSidebar">
+            <i class="fas fa-times"></i>
+        </div>
+        <div style="margin-bottom: 2rem; padding: 0 1rem;">
+            <span class="gradient-text"
+                style="font-family: var(--font-heading); font-weight: 700; font-size: 1.2rem;">MENU</span>
+        </div>
+        <a href="#home" class="nav-link active"><i class="fas fa-home"></i> Beranda</a>
+        <a href="#features" class="nav-link"><i class="fas fa-star"></i> Keunggulan</a>
+        <a href="#pricing" class="nav-link"><i class="fas fa-tags"></i> Daftar Harga</a>
+        <a href="#order" class="nav-link"><i class="fas fa-shopping-cart"></i> Pesan Sekarang</a>
+        <a href="apikey.html" class="nav-link"><i class="fas fa-key"></i> API Key</a>
+        <a href="#faq" class="nav-link"><i class="fas fa-question-circle"></i> Bantuan (FAQ)</a>
+        <div style="margin-top: auto; padding: 1rem;">
+            <button class="btn btn-primary" style="width: 100%; justify-content: center;"
+                onclick="document.getElementById('paymentModal').classList.add('active')">
+                <i class="fas fa-credit-card"></i> Metode Pembayaran
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero visible">
+            <div class="hero-badge">🚀 Hosting Pterodactyl #1 di Indonesia</div>
+            <h1>Bangun Server Gaming Impian <br> <span class="gradient-text">Tanpa Batas & Tanpa Lag</span></h1>
+            <p>Infrastruktur premium dengan panel Pterodactyl yang mudah digunakan. Didukung oleh hardware terbaik dan
+                tim teknis yang siap membantu 24/7.</p>
+
+            <div class="slider-wrapper">
+                <div class="slider-content">
+                    <div class="slider-track" id="sliderTrack">
+                        <div class="slide">
+                            <i class="fas fa-bolt"></i> Setup Instan (15 Menit)
+                        </div>
+                        <div class="slide">
+                            <i class="fas fa-shield-alt"></i> Anti-DDoS Pro
+                        </div>
+                        <div class="slide">
+                            <i class="fas fa-server"></i> Uptime 99.9%
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; max-width: 900px; margin: 0 auto;">
+                <button class="btn btn-primary" onclick="scrollToSection('pricing')"
+                    style="width: 100%; justify-content: center;">
+                    Lihat Paket <i class="fas fa-arrow-right"></i>
+                </button>
+                <button class="btn btn-secondary" onclick="orderBot()"
+                    style="background: linear-gradient(135deg, #25D366, #128C7E); color: white; width: 100%; justify-content: center;">
+                    <i class="fab fa-whatsapp"></i> Sewa Bot WA
+                </button>
+                <button class="btn btn-accent" onclick="window.open('https://zzz-hosting-1.lovable.app/', '_blank')"
+                    style="background: linear-gradient(135deg, #8b5cf6, #a855f7); color: white; width: 100%; justify-content: center;">
+                    <i class="fas fa-globe"></i> Web Hosting
+                </button>
+                <button class="btn btn-accent" onclick="window.location.href='apikey.html'"
+                    style="background: linear-gradient(135deg, #6366f1, #8b5cf6); color: white; width: 100%; justify-content: center;">
+                    <i class="fas fa-key"></i> API Key Management
+                </button>
+                <button class="btn btn-outline" onclick="scrollToSection('features')"
+                    style="width: 100%; justify-content: center;">
+                    Pelajari Lebih Lanjut
+                </button>
+                <button class="btn btn-info" onclick="window.open('https://zzz-hostings.lovable.app', '_blank')"
+                    style="background: linear-gradient(135deg, #06b6d4, #0891b2); color: white; width: 100%; justify-content: center;">
+                    <i class="fas fa-server"></i> Hosting Premium
+                </button>
+            </div>
+        </section>
+        </div>
+        <div
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; max-width: 600px; margin: 1rem auto 0;">
+            <button class="btn-tiktok" onclick="window.location.href='tiktok.html'"
+                style="width: 100%; justify-content: center;">
+                <i class="fab fa-tiktok"></i> Download TikTok No Watermark
+            </button>
+        </div>
+
+        <!-- Features Section -->
+        <section id="features">
+            <div class="section-header">
+                <h2 class="gradient-text">Kenapa Memilih Kami?</h2>
+                <p style="color: var(--text-muted);">Fitur premium yang kami tawarkan untuk kelancaran server Anda.</p>
+            </div>
+            <div class="features-grid">
+                <div class="glass feature-card">
+                    <div class="feature-icon"><i class="fas fa-tachometer-alt"></i></div>
+                    <h3>Performa Tinggi</h3>
+                    <p style="color: var(--text-muted);">Menggunakan NVMe SSD dan prosesor Ryzen terbaru untuk kecepatan
+                        maksimal tanpa lag.</p>
+                </div>
+                <div class="glass feature-card">
+                    <div class="feature-icon"><i class="fas fa-shield-virus"></i></div>
+                    <h3>Proteksi DDoS</h3>
+                    <p style="color: var(--text-muted);">Perlindungan tingkat lanjut untuk menjaga server Anda tetap
+                        online dari serangan cyber.</p>
+                </div>
+                <div class="glass feature-card">
+                    <div class="feature-icon"><i class="fas fa-headset"></i></div>
+                    <h3>Support 24/7</h3>
+                    <p style="color: var(--text-muted);">Tim teknis kami siap membantu kendala teknis kapan saja melalui
+                        WhatsApp.</p>
+                </div>
+            </div>
+
+            <!-- Panel Showcase -->
+            <div class="panel-mockup-container glass">
+                <img src="https://i.ibb.co.com/27nVrFHs/209240583-65297556-171d-46a6-878d-c71d8d3e7c3d.png"
+                    alt="Tampilan Panel Pterodactyl" class="panel-mockup">
+                <div
+                    style="position: absolute; bottom: 0; left: 0; width: 100%; padding: 2rem; background: linear-gradient(to top, rgba(3,7,18,0.9), transparent); text-align: center;">
+                    <h3 style="color: white; margin-bottom: 0.5rem;">Dashboard Pterodactyl Modern</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Kelola file, database, dan console server
+                        Anda dengan antarmuka yang intuitif.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section id="pricing">
+            <div class="section-header">
+                <h2 class="gradient-text">Daftar Harga Lengkap</h2>
+                <p style="color: var(--text-muted);">Pilih paket yang sesuai dengan kebutuhan komunitas Anda. Mulai dari
+                    1GB hingga Unlimited.</p>
+            </div>
+            <div class="pricing-grid" id="pricingGrid">
+                <!-- Kartu harga akan digenerate JS -->
+            </div>
+        </section>
+
+        <!-- Order Section -->
+        <section id="order">
+            <div class="glass order-container">
+                <div style="text-align: center; margin-bottom: 2rem;">
+                    <h2 style="font-family: var(--font-heading); font-size: 2rem; margin-bottom: 0.5rem;">Formulir
+                        Pemesanan</h2>
+                    <p style="color: var(--text-muted);">Pilih paket dan metode pembayaran di bawah ini.</p>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Pilih Paket</label>
+                    <select class="form-select" id="packageSelect">
+                        <!-- Options via JS -->
+                    </select>
+                </div>
+
+                <div class="summary-box">
+                    <div class="summary-row">
+                        <span>Paket Terpilih:</span>
+                        <span id="summaryPlan">-</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>RAM:</span>
+                        <span id="summaryRam">-</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Penyimpanan:</span>
+                        <span id="summaryDisk">-</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total Harga:</span>
+                        <span id="summaryPrice">-</span>
+                    </div>
+                </div>
+
+                <!-- Tombol Pembayaran (DIPERBARUI) -->
+                <div class="payment-actions">
+                    <button class="btn btn-primary" id="waOrderBtn" style="width: 100%; justify-content: center;">
+                        <i class="fab fa-whatsapp" style="font-size: 1.2rem;"></i> Pesan via WhatsApp
+                    </button>
+                    <!-- Tombol QRIS Baru -->
+                    <button class="btn btn-qris" id="qrisBtn" onclick="openQrisModal()">
+                        <i class="fas fa-qrcode"></i> Bayar via QRIS
+                    </button>
+                </div>
+
+                <!-- Informasi Pembayaran E-Wallet -->
+                <div class="payment-info-section">
+                    <h4 style="color: var(--accent); margin-bottom: 1rem; font-family: var(--font-heading);">
+                        💳 Pembayaran E-Wallet
+                    </h4>
+                    <button class="btn btn-primary" id="toggleEwalletBtn" style="margin-bottom: 1rem;">
+                        <i class="fas fa-wallet"></i> Lihat Opsi E-Wallet
+                    </button>
+                    <div class="ewallet-options" id="ewalletOptions" style="display: none;">
+                        <div class="ewallet-item">
+                            <div class="ewallet-icon" style="position: relative;">
+                                <img src="https://upload.wikimedia.org/wikipedia/commons/7/72/Logo_dana_blue.svg"
+                                    alt="Dana" style="width: 40px; height: 40px; object-fit: contain;">
+                                <button class="btn-copy-corner" onclick="copyToClipboard('62895377147001')"
+                                    title="Copy Dana Number">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                            </div>
+                            <div class="ewallet-details">
+                                <strong>DANA</strong><br>
+                                <span style="color: var(--text-muted); font-size: 0.9rem;"></span>
+                            </div>
+                        </div>
+                        <div class="ewallet-item">
+                            <div class="ewallet-icon" style="position: relative;">
+                                <img src="https://i.pinimg.com/originals/08/31/1e/08311eeceba0b2d242ea9bdbc5c8eaa4.jpg"
+                                    alt="GoPay" style="width: 40px; height: 40px; object-fit: contain;">
+                                <button class="btn-copy-corner" onclick="copyToClipboard('62895377147001')"
+                                    title="Copy GoPay Number">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                            </div>
+                            <div class="ewallet-details">
+                                <strong>GOPAY</strong><br>
+                                <span style="color: var(--text-muted); font-size: 0.9rem;"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="text-align: center; margin-top: 1rem;">
+                        <button class="btn btn-outline" onclick="copyToClipboard('62895377147001')"
+                            style="font-size: 0.9rem;">
+                            <i class="fas fa-copy"></i> Copy Nomor Pembayaran:
+                        </button>
+                    </div>
+                    <p style="color: var(--text-muted); font-size: 0.8rem; margin-top: 1rem; text-align: center;">
+                        💡 Kirim bukti transfer ke WhatsApp admin Via wa
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq">
+            <div class="section-header">
+                <h2 class="gradient-text">Pertanyaan Umum (FAQ)</h2>
+            </div>
+            <div style="max-width: 800px; margin: 0 auto;">
+                <div class="glass" style="padding: 2rem; border-radius: 20px;">
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            Berapa lama server aktif setelah bayar?
+                            <i class="fas fa-plus faq-toggle-icon"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Server Anda akan diproses otomatis oleh sistem setelah pembayaran dikonfirmasi. Estimasi
+                                waktu aktif adalah 5-15 menit.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            Apakah saya bisa upgrade paket?
+                            <i class="fas fa-plus faq-toggle-icon"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Tentu saja! Anda bisa upgrade paket kapan saja melalui panel atau menghubungi admin.
+                                Biaya upgrade hanya selisih harga paket.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            Metode pembayaran apa yang tersedia?
+                            <i class="fas fa-plus faq-toggle-icon"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Kami menerima,E-Wallet (Dana,Gopay), QRIS,
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section (DIPINDAH KE BAWAH FAQ) -->
+        <section id="testimonials">
+            <div class="section-header">
+                <h2 class="gradient-text">Apa Kata Mereka?</h2>
+                <p style="color: var(--text-muted);">Ulasan jujur dari pelanggan yang telah menggunakan layanan kami.
+                </p>
+            </div>
+            <div class="testimonial-grid">
+                <!-- Review 1 -->
+                <div class="glass testimonial-card">
+                    <div class="quote-icon">“</div>
+                    <div class="rating">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                            class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Hostingnya ngebut banget, buka main Minecraft rame-rame sama temen
+                        nggak lag sama sekali. Admin juga fast respon!"</p>
+                    <div class="user-info">
+                        <div class="user-avatar" style="background: var(--primary);">R</div>
+                        <div class="user-details">
+                            <h4>Rian Gamer</h4>
+                            <span>Minecraft Server Owner</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="glass testimonial-card">
+                    <div class="quote-icon">“</div>
+                    <div class="rating">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                            class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="testimonial-text">"Paket Unlimitednya worth it banget buat harga segini. Panel
+                        Pterodactylnya juga gampang dipakai buat orang awam."</p>
+                    <div class="user-info">
+                        <div class="user-avatar" style="background: var(--secondary);">D</div>
+                        <div class="user-details">
+                            <h4>Dimas Roleplay</h4>
+                            <span>FiveM Developer</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="glass testimonial-card">
+                    <div class="quote-icon">“</div>
+                    <div class="rating">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                            class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Setup cepet, cuma 5 menit server udah jadi. Supportnya sangat membantu
+                        saat saya bingung konfigurasi port."</p>
+                    <div class="user-info">
+                        <div class="user-avatar" style="background: var(--accent);">S</div>
+                        <div class="user-details">
+                            <h4>Siti Survival</h4>
+                            <span>Rust Player</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="#" class="logo" style="margin-bottom: 1rem;">
+                    <i class="fas fa-rocket"></i> PaizzStore
+                </a>
+                <p>Penyedia layanan hosting game server Pterodactyl premium dengan performa tinggi dan harga yang
+                    bersahabat.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-discord"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4 style="color: white; margin-bottom: 1.5rem; font-family: var(--font-heading);">Link Cepat</h4>
+                <ul style="list-style: none;">
+                    <li style="margin-bottom: 0.8rem;"><a href="#home"
+                            style="color: var(--text-muted); text-decoration: none;">Beranda</a></li>
+                    <li style="margin-bottom: 0.8rem;"><a href="#pricing"
+                            style="color: var(--text-muted); text-decoration: none;">Daftar Harga</a></li>
+                    <li style="margin-bottom: 0.8rem;"><a href="#order"
+                            style="color: var(--text-muted); text-decoration: none;">Pesan Server</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 style="color: white; margin-bottom: 1.5rem; font-family: var(--font-heading);">Legal</h4>
+                <ul style="list-style: none;">
+                    <li style="margin-bottom: 0.8rem;"><a href="#"
+                            style="color: var(--text-muted); text-decoration: none;">Syarat & Ketentuan</a></li>
+                    <li style="margin-bottom: 0.8rem;"><a href="#"
+                            style="color: var(--text-muted); text-decoration: none;">Kebijakan Privasi</a></li>
+                    <li style="margin-bottom: 0.8rem;"><a href="#"
+                            style="color: var(--text-muted); text-decoration: none;">SLA</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 PaizzStore. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Payment Modal (Umum) -->
+    <div class="modal" id="paymentModal">
+        <div class="glass modal-content">
+            <button class="modal-close"
+                onclick="document.getElementById('paymentModal').classList.remove('active')">&times;</button>
+            <h3 style="text-align: center; margin-bottom: 1.5rem; font-family: var(--font-heading);">Metode Pembayaran
+            </h3>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; text-align: center;">
+                <div style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 12px;">
+                    <i class="fas fa-qrcode" style="font-size: 2rem; color: var(--primary); margin-bottom: 0.5rem;"></i>
+                    <div style="font-weight: 600;">QRIS</div>
+                </div>
+                <div style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 12px;">
+                    <i class="fas fa-wallet"
+                        style="font-size: 2rem; color: var(--secondary); margin-bottom: 0.5rem;"></i>
+                    <div style="font-weight: 600;">E-Wallet</div>
+                </div>
+                <div style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 12px;">
+                    <i class="fas fa-university"
+                        style="font-size: 2rem; color: var(--accent); margin-bottom: 0.5rem;"></i>
+                    <div style="font-weight: 600;">Transfer Bank</div>
+                </div>
+                <div style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 12px;">
+                    <i class="fas fa-store" style="font-size: 2rem; color: #fbbf24; margin-bottom: 0.5rem;"></i>
+                    <div style="font-weight: 600;">Minimarket</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- QRIS Modal (BARU) -->
+    <div class="modal" id="qrisModal">
+        <div class="glass modal-content">
+            <button class="modal-close"
+                onclick="document.getElementById('qrisModal').classList.remove('active')">&times;</button>
+            <h3 style="text-align: center; margin-bottom: 0.5rem; font-family: var(--font-heading);">Scan QRIS</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">Total: <span
+                    id="qrisPriceDisplay" style="color: var(--accent); font-weight: bold;">Rp 0</span></p>
+
+            <div class="qris-code">
+                <!-- Placeholder QR Code Image -->
+                <img src="https://uishknzxdbwgqysyojtk.supabase.co/storage/v1/object/public/files/24093ecd-51e7-405f-96e3-c5ed07a42d5c/1769683558224_xu6vtab4y.jpg"
+                    alt="QR Code">
+            </div>
+
+            <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1.5rem;">
+                Scan kode di atas menggunakan aplikasi e-wallet (Dana, GoPay, OVO, ShopeePay, Mobile Banking).
+            </p>
+
+            <!-- Tombol Chat Admin Setelah Bayar -->
+            <button class="btn chat-admin-btn" onclick="chatAdminAfterQris()">
+                <i class="fab fa-whatsapp"></i> Sudah Bayar? Chat Admin Sekarang
+            </button>
+        </div>
+    </div>
+
+    <!-- Chat Widget -->
+    <div class="chat-widget">
+        <button class="chat-btn" onclick="window.open('https://wa.me/6287872049479', '_blank')">
+            <i class="fab fa-whatsapp"></i>
+        </button>
+    </div>
+
+    <!-- Promo Modal -->
+    <div class="modal" id="promoModal">
+        <div class="glass modal-content promo-content">
+            <button class="modal-close" onclick="closePromoModal()">&times;</button>
+            <div class="promo-header">
+                <h2>🚀 OPEN SEWA BOT WHATSAPP 🚀</h2>
+            </div>
+            <div class="promo-body">
+                <p><strong>🔥 MURAH • FITUR NGENA • AUTO REPLY 🔥</strong></p>
+                <p><strong>💡 Cocok buat:</strong></p>
+                <ul>
+                    <li>Grup WA</li>
+                    <li>Jualan / Olshop</li>
+                    <li>Auto respon</li>
+                    <li>Biar WA makin rame 😎</li>
+                </ul>
+                <p><strong>💰 LIST HARGA SEWA BOT:</strong></p>
+                <ul>
+                    <li>🕒 3 Hari ➜ Rp5.000</li>
+                    <li>🗓 7 Hari ➜ Rp7.000</li>
+                    <li>📆 30 Hari ➜ Rp30.000 ❌ DISKON JADI Rp20.000 🔥🔥</li>
+                </ul>
+                <p><strong>⚡ LIMITED PROMO!</strong><br>
+                    Harga normal ~30k~, sekarang CUKUP *20K 😱*<br>
+                    Lebih hemat, lebih lama, lebih puas 🤝</p>
+                <p><strong>✅ Fast respon<br>
+                        ✅ Aman<br>
+                        ✅ Tinggal pakai</strong></p>
+                <p><strong>📩 Minat? Langsung DM / Chat sekarang bro!<br>
+                        Jangan sampe kehabisan promo 💥</strong></p>
+                <p><a href="https://wa.me/6287872049479" target="_blank"
+                        class="promo-link">https://wa.me/6287872049479</a></p>
+                <p><strong>💳 PEMBAYARAN BISA MENGGUNAKAN:</strong><br>
+                    - GOPAY = 0895377137001<br>
+                    - DANA = 0895377147001<br>
+                    (SS BUKTI PAYMENT)</p>
+                <p>Dana/Gopay/E-wallet yang lain belum premium?<br>
+                    Contact nomor yang tertera, akan dikirim QR All Payment</p>
+                <p><strong>🌐 HOSTING GRATIS:</strong><br>
+                    Hosting 1: <a href="https://zzz-hosting-1.lovable.app/"
+                        target="_blank">https://zzz-hosting-1.lovable.app/</a><br>
+                    Hosting 2: <a href="https://zzz-hostings.lovable.app"
+                        target="_blank">https://zzz-hostings.lovable.app</a><br>
+                    Hosting 3: <a href="https://sidebar-toggle-6.preview.emergentagent.com/"
+                        target="_blank">https://sidebar-toggle-6.preview.emergentagent.com/</a></p>
+                <p><strong>📩 CONTACT PEMBELIAN:</strong><br>
+                    Chat langsung: <a href="https://wa.me/6287872049479" target="_blank">wa.me/6287872049479</a></p>
+                <div style="text-align: center; margin-top: 1.5rem;">
+                    <button class="btn btn-primary" onclick="orderBot()" style="width: 100%; justify-content: center;">
+                        <i class="fab fa-whatsapp"></i> Pesan Sekarang
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rental Period Selection Modal -->
+    <div class="modal" id="rentalModal">
+        <div class="glass modal-content rental-content">
+            <button class="modal-close" onclick="closeRentalModal()">&times;</button>
+            <div class="rental-header">
+                <h2>💰 LIST SEWA</h2>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.5rem;">Pilih masa sewa bot WhatsApp
+                </p>
+            </div>
+            <div class="rental-options">
+                <button class="rental-option" onclick="selectRentalPeriod('3 Hari')">
+                    <div class="rental-icon">🕒</div>
+                    <div class="rental-text">
+                        <strong>3 Hari</strong><br>
+                        <small>(harga bisa di bicarakan di pm admin)</small>
+                    </div>
+                </button>
+                <button class="rental-option" onclick="selectRentalPeriod('7 Hari')">
+                    <div class="rental-icon">🗓</div>
+                    <div class="rental-text">
+                        <strong>7 Hari</strong><br>
+                        <small>(harga bisa di bicarakan di pm admin)</small>
+                    </div>
+                </button>
+                <button class="rental-option" onclick="selectRentalPeriod('30 Hari')">
+                    <div class="rental-icon">📆</div>
+                    <div class="rental-text">
+                        <strong>30 Hari</strong><br>
+                        <small>(harga bisa di bicarakan di pm admin)</small>
+                    </div>
+                </button>
+            </div>
+
+            <div class="custom-duration-section">
+                <div class="custom-duration-header">
+                    <span style="color: var(--accent); font-weight: 600;">💡</span> Atau Custom Durasi Sewa
+                </div>
+                <div class="custom-duration-input">
+                    <input type="number" id="customDuration" placeholder="Masukkan jumlah hari" min="1" max="365"
+                        class="custom-input">
+                    <span class="duration-label">Hari</span>
+                    <button class="custom-submit-btn" onclick="submitCustomDuration()">
+                        <i class="fab fa-whatsapp"></i> Pesan Custom
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TikTok Download Modal -->
+    <div class="modal" id="tiktokModal">
+        <div class="glass modal-content">
+            <button class="modal-close" onclick="closeTiktokModal()">&times;</button>
+            <h3
+                style="text-align: center; margin-bottom: 1.5rem; font-family: var(--font-heading); color: var(--primary);">
+                Download TikTok No Watermark</h3>
+            <p style="color: var(--text-muted); text-align: center; margin-bottom: 2rem;">Pilih situs download yang
+                ingin digunakan:</p>
+            <div style="display: flex; flex-direction: column; gap: 1rem;">
+                <button class="btn btn-primary" onclick="window.open('https://musicaldown.com/id/tiktok-mp3', '_blank')"
+                    style="width: 100%; justify-content: center;">
+                    <i class="fas fa-music"></i> MusicalDown
+                </button>
+                <button class="btn btn-outline"
+                    onclick="window.open('https://id.savefrom.net/27-tiktok-mp3-3hI.html', '_blank')"
+                    style="width: 100%; justify-content: center;">
+                    <i class="fas fa-download"></i> SaveFrom
+                </button>
+                <button class="btn btn-outline"
+                    onclick="window.open('https://tiksave.io/id/download-tiktok-mp3', '_blank')"
+                    style="width: 100%; justify-content: center;">
+                    <i class="fas fa-save"></i> TikSave
+                </button>
+                <button class="btn btn-outline" onclick="window.open('https://tikwm.com/api/', '_blank')"
+                    style="width: 100%; justify-content: center;">
+                    <i class="fas fa-code"></i> TikWM API
+                </button>
+                <button class="btn btn-outline" onclick="window.open('https://snaptik.app/en2', '_blank')"
+                    style="width: 100%; justify-content: center;">
+                    <i class="fas fa-video"></i> SnapTik
+                </button>
+                <button class="btn btn-outline" onclick="window.open('https://savett.cc/en1/', '_blank')"
+                    style="width: 100%; justify-content: center;">
+                    <i class="fas fa-film"></i> SaveTT
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- DATA PAKET ---
+        const plans = [
+            { id: 1, name: "Paket 2GB", ram: "2 GB", disk: "2 GB", cpu: "40%", price: "1.000", period: "", featured: false },
+            { id: 2, name: "Paket 3GB", ram: "3 GB", disk: "3 GB", cpu: "60%", price: "3.000", period: "", featured: false },
+            { id: 3, name: "Paket 5GB", ram: "5 GB", disk: "5 GB", cpu: "80%", price: "5.000", period: "", featured: false },
+            { id: 4, name: "Paket 7GB", ram: "7 GB", disk: "7 GB", cpu: "100%", price: "8.000", period: "", featured: false },
+            { id: 5, name: "Paket 10GB", ram: "10 GB", disk: "10 GB", cpu: "120%", price: "10.000", period: "", featured: false },
+            { id: 6, name: "Paket UNLI", ram: "UNLI", disk: "UNLI", cpu: "UNLI", price: "17.000", period: "UNLI", featured: false },
+            { id: 7, name: "Paket UNLI PERMANEN", ram: "UNLI PERMANEN", disk: "UNLI PERMANEN", cpu: "UNLI PERMANEN", price: "45.000", period: "", featured: false },
+
+        ];
+
+        // --- DOM ELEMENTS ---
+        const menuToggle = document.getElementById('menuToggle');
+        const sidebar = document.getElementById('sidebar');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+        const closeSidebar = document.getElementById('closeSidebar');
+        const header = document.getElementById('header');
+        const pricingGrid = document.getElementById('pricingGrid');
+        const packageSelect = document.getElementById('packageSelect');
+        const waOrderBtn = document.getElementById('waOrderBtn');
+        const qrisBtn = document.getElementById('qrisBtn');
+
+        // --- INIT ---
+        document.addEventListener('DOMContentLoaded', () => {
+            renderPricing();
+            populateSelect();
+            updateSummary(0);
+            initSlider();
+            initScrollAnimations();
+            initPWA();
+        });
+
+        // --- RENDER PRICING CARDS ---
+        function renderPricing() {
+            pricingGrid.innerHTML = '';
+            plans.forEach((plan, index) => {
+                const card = document.createElement('div');
+                card.className = `glass pricing-card ${plan.featured ? 'featured' : ''}`;
+                card.innerHTML = `
+                    ${plan.featured ? '<div class="pricing-tag">SULTAN DEAL</div>' : ''}
+                    <div>
+                        <h3 style="font-weight: 600; margin-bottom: 0.5rem; color: ${plan.featured ? 'var(--primary)' : 'white'}">${plan.name}</h3>
+                        <div class="price-amount">Rp ${plan.price}<span class="price-period">${plan.period}</span></div>
+                    </div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-memory"></i> RAM: ${plan.ram}</li>
+                        <li><i class="fas fa-hdd"></i> Disk: ${plan.disk}</li>
+                        <li><i class="fas fa-microchip"></i> CPU: ${plan.cpu}</li>
+                        <li><i class="fas fa-shield-alt"></i> Anti-DDoS</li>
+                        <li><i class="fas fa-check-circle"></i> Full Access</li>
+                    </ul>
+                    <button class="btn ${plan.featured ? 'btn-primary' : 'btn-outline'}" style="width: 100%; justify-content: center;" onclick="selectPlan(${index})">
+                        Pilih Paket
+                    </button>
+                `;
+
+                card.addEventListener('mousemove', handleTilt);
+                card.addEventListener('mouseleave', resetTilt);
+
+                pricingGrid.appendChild(card);
+            });
+        }
+
+        // --- 3D TILT LOGIC ---
+        function handleTilt(e) {
+            const card = e.currentTarget;
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            const rotateX = ((y - centerY) / centerY) * -5;
+            const rotateY = ((x - centerX) / centerX) * 5;
+            card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+        }
+
+        function resetTilt(e) {
+            e.currentTarget.style.transform = `perspective(1000px) rotateX(0) rotateY(0) scale(1)`;
+        }
+
+        // --- POPULATE SELECT ---
+        function populateSelect() {
+            plans.forEach((plan, index) => {
+                const option = document.createElement('option');
+                option.value = index;
+                option.textContent = `${plan.name} - ${plan.ram} RAM - Rp ${plan.price}`;
+                option.style.backgroundColor = '#1e293b';
+                packageSelect.appendChild(option);
+            });
+        }
+
+        // --- SELECT PLAN LOGIC ---
+        function selectPlan(index) {
+            packageSelect.value = index;
+            updateSummary(index);
+            scrollToSection('order');
+        }
+
+        // --- UPDATE SUMMARY ---
+        function updateSummary(index) {
+            const plan = plans[index];
+            document.getElementById('summaryPlan').textContent = plan.name;
+            document.getElementById('summaryRam').textContent = plan.ram;
+            document.getElementById('summaryDisk').textContent = plan.disk;
+            document.getElementById('summaryPrice').textContent = "Rp " + plan.price;
+            // Update tombol QRIS agar dinamis
+            qrisBtn.setAttribute('onclick', `openQrisModal(${index})`);
+        }
+
+        packageSelect.addEventListener('change', (e) => {
+            updateSummary(e.target.value);
+        });
+
+        // --- WHATSAPP ORDER (STANDARD) ---
+        waOrderBtn.addEventListener('click', () => {
+            const index = packageSelect.value;
+            const plan = plans[index];
+            const message = `Halo Admin PaizzStore, saya ingin memesan server.\n\n*Paket:* ${plan.name}\n*Spesifikasi:* RAM ${plan.ram} | Disk ${plan.disk} | CPU ${plan.cpu}\n*Harga:* Rp ${plan.price}\n\nMohon info pembayaran. Terima kasih.`;
+            const encoded = encodeURIComponent(message);
+            const url = `https://wa.me/6287872049479?text=${encoded}`;
+            window.open(url, '_blank');
+        });
+
+        // --- QRIS LOGIC (BARU) ---
+        function openQrisModal(index) {
+            // Jika index tidak dikirim dari onclick inline, ambil dari select
+            if (index === undefined) {
+                index = packageSelect.value;
+            }
+            const plan = plans[index];
+
+            // Set harga di modal
+            document.getElementById('qrisPriceDisplay').textContent = "Rp " + plan.price;
+
+            // Tampilkan modal
+            document.getElementById('qrisModal').classList.add('active');
+        }
+
+        // Tombol "Chat Admin Sekarang" setelah scan QRIS
+        function chatAdminAfterQris() {
+            const index = packageSelect.value;
+            const plan = plans[index];
+
+            // Pesan khusus konfirmasi pembayaran QRIS
+            const message = `Halo Admin, saya sudah melakukan pembayaran via QRIS untuk pesanan server berikut:\n\n*Paket:* ${plan.name}\n*Total Bayar:* Rp ${plan.price}\n\nMohon segera diproses. Terima kasih.`;
+
+            const encoded = encodeURIComponent(message);
+            const url = `https://wa.me/6287872049479?text=${encoded}`;
+
+            // Tutup modal dan buka WhatsApp
+            document.getElementById('qrisModal').classList.remove('active');
+            window.open(url, '_blank');
+        }
+
+        // --- SCROLL & NAV LOGIC ---
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+            if (window.innerWidth <= 768) {
+                sidebar.classList.remove('active');
+                sidebarOverlay.classList.remove('active');
+            }
+        }
+
+        menuToggle.addEventListener('click', () => {
+            sidebar.classList.add('active');
+            sidebarOverlay.classList.add('active');
+        });
+
+        const closeMenu = () => {
+            sidebar.classList.remove('active');
+            sidebarOverlay.classList.remove('active');
+        };
+
+        closeSidebar.addEventListener('click', closeMenu);
+        sidebarOverlay.addEventListener('click', closeMenu);
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // --- ANIMATION OBSERVER ---
+        function initScrollAnimations() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('section').forEach(section => {
+                observer.observe(section);
+            });
+        }
+
+        // --- FAQ LOGIC ---
+        document.querySelectorAll('.faq-question').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const item = btn.parentElement;
+                const answer = item.querySelector('.faq-answer');
+                document.querySelectorAll('.faq-item').forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.classList.remove('active');
+                        otherItem.querySelector('.faq-answer').style.maxHeight = null;
+                        otherItem.querySelector('.faq-answer').classList.remove('open');
+                    }
+                });
+                item.classList.toggle('active');
+                if (item.classList.contains('active')) {
+                    answer.style.maxHeight = answer.scrollHeight + "px";
+                    answer.classList.add('open');
+                } else {
+                    answer.style.maxHeight = null;
+                    answer.classList.remove('open');
+                }
+            });
+        });
+
+        // --- SLIDER ANIMATION ---
+        function initSlider() {
+            const track = document.getElementById('sliderTrack');
+            let index = 0;
+            setInterval(() => {
+                index = (index + 1) % 3;
+                track.style.transform = `translateX(-${index * 100}%)`;
+            }, 4000);
+        }
+
+        // --- PWA INSTALL LOGIC ---
+        function initPWA() {
+            let deferredPrompt;
+            const installBtn = document.getElementById('installBtn');
+
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                deferredPrompt = e;
+                installBtn.style.display = 'inline-flex';
+            });
+
+            installBtn.addEventListener('click', async () => {
+                if (deferredPrompt) {
+                    deferredPrompt.prompt();
+                    const { outcome } = await deferredPrompt.userChoice;
+                    console.log(`User response: ${outcome}`);
+                    deferredPrompt = null;
+                    installBtn.style.display = 'none';
+                }
+            });
+
+            window.addEventListener('appinstalled', () => {
+                installBtn.style.display = 'none';
+                deferredPrompt = null;
+                console.log('PWA was installed');
+            });
+        }
+
+        // --- PROMO MODAL LOGIC ---
+        function showPromoModal() {
+            const promoModal = document.getElementById('promoModal');
+            promoModal.classList.add('active');
+        }
+
+        function closePromoModal() {
+            const promoModal = document.getElementById('promoModal');
+            promoModal.classList.remove('active');
+            // Mark as shown to prevent showing again
+            localStorage.setItem('promoShown', 'true');
+        }
+
+        // Check if first visit and show promo
+        function checkFirstVisit() {
+            const promoShown = localStorage.getItem('promoShown');
+            if (!promoShown) {
+                // Show promo on first visit
+                setTimeout(() => {
+                    showPromoModal();
+                }, 2000); // Delay 2 seconds after page load
+            }
+        }
+
+        // Order Bot via WhatsApp
+        function orderBot() {
+            showRentalModal();
+        }
+
+        // Show Rental Modal
+        function showRentalModal() {
+            const rentalModal = document.getElementById('rentalModal');
+            rentalModal.classList.add('active');
+        }
+
+        // Close Rental Modal
+        function closeRentalModal() {
+            const rentalModal = document.getElementById('rentalModal');
+            rentalModal.classList.remove('active');
+        }
+
+        // Select Rental Period and Open WhatsApp
+        function selectRentalPeriod(period) {
+            const message = encodeURIComponent(`Halo Admin, saya ingin memesan Sewa Bot WhatsApp untuk masa sewa ${period}. Mohon info lebih lanjut tentang harga dan cara pembayaran. Terima kasih!`);
+            const url = `https://wa.me/6287872049479?text=${message}`;
+            window.open(url, '_blank');
+            closeRentalModal();
+            closePromoModal(); // Close promo modal if open
+        }
+
+        // Submit Custom Duration
+        function submitCustomDuration() {
+            const customDuration = document.getElementById('customDuration').value;
+            if (!customDuration || customDuration < 1) {
+                alert('Mohon masukkan durasi sewa yang valid (minimal 1 hari)');
+                return;
+            }
+
+            const period = `${customDuration} Hari`;
+            const message = encodeURIComponent(`Halo Admin, saya ingin memesan Sewa Bot WhatsApp untuk masa sewa custom ${period}. Mohon info lebih lanjut tentang harga dan cara pembayaran. Terima kasih!`);
+            const url = `https://wa.me/6287872049479?text=${message}`;
+            window.open(url, '_blank');
+            closeRentalModal();
+            closePromoModal(); // Close promo modal if open
+        }
+
+        // --- TOGGLE E-WALLET OPTIONS ---
+        document.getElementById('toggleEwalletBtn').addEventListener('click', () => {
+            const ewalletOptions = document.getElementById('ewalletOptions');
+            const btn = document.getElementById('toggleEwalletBtn');
+
+            if (ewalletOptions.style.display === 'none') {
+                ewalletOptions.style.display = 'block';
+                ewalletOptions.style.maxHeight = '0';
+                ewalletOptions.style.overflow = 'hidden';
+                ewalletOptions.style.transition = 'max-height 0.5s ease-out';
+
+                setTimeout(() => {
+                    ewalletOptions.style.maxHeight = ewalletOptions.scrollHeight + 'px';
+                }, 10);
+
+                btn.innerHTML = '<i class="fas fa-chevron-up"></i> Sembunyikan Opsi E-Wallet';
+            } else {
+                ewalletOptions.style.maxHeight = '0';
+
+                setTimeout(() => {
+                    ewalletOptions.style.display = 'none';
+                }, 500);
+
+                btn.innerHTML = '<i class="fas fa-wallet"></i> Lihat Opsi E-Wallet';
+            }
+        });
+
+        // --- TIKTOK DOWNLOAD MODAL ---
+        function openTiktokModal() {
+            document.getElementById('tiktokModal').classList.add('active');
+        }
+
+        function closeTiktokModal() {
+            document.getElementById('tiktokModal').classList.remove('active');
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Download TikTok No Watermark - PaizzStore</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&amp;family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-glow: rgba(99, 102, 241, 0.6);
+            --secondary: #ec4899;
+            --accent: #06b6d4;
+            --bg-dark: #030712;
+            --bg-darker: #000000;
+            --glass-bg: rgba(17, 25, 40, 0.75);
+            --glass-border: rgba(255, 255, 255, 0.125);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --font-main: 'Outfit', sans-serif;
+            --font-heading: 'Space Grotesk', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: var(--font-main);
+            min-height: 100vh;
+            position: relative;
+        }
+
+        .ambient-light {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: radial-gradient(circle at 15% 50%, rgba(99, 102, 241, 0.15), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(236, 72, 153, 0.15), transparent 25%);
+            z-index: -2;
+            filter: blur(60px);
+        }
+
+        .grid-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .back-btn {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--text-main);
+            padding: 0.8rem 1.2rem;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-family: var(--font-main);
+            z-index: 10;
+        }
+
+        .back-btn:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .header h1 {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff 0%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .input-section {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(16px);
+        }
+
+        .input-group {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .url-input {
+            flex: 1;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            color: var(--text-main);
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .url-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+        }
+
+        .btn {
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+            font-family: var(--font-main);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--text-main);
+        }
+
+        .btn-outline:hover {
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        .paste-btn {
+            background: var(--accent);
+            color: white;
+        }
+
+        .paste-btn:hover {
+            background: #0891b2;
+        }
+
+        .download-btn {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+        }
+
+        .download-btn:hover {
+            background: linear-gradient(135deg, #059669, #047857);
+        }
+
+        .music-btn {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: white;
+        }
+
+        .music-btn:hover {
+            background: linear-gradient(135deg, #d97706, #b45309);
+        }
+
+        .result-section {
+            display: none;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-top: 2rem;
+            backdrop-filter: blur(16px);
+        }
+
+        .video-preview {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .video-preview video {
+            max-width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .download-options {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .loading {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .error {
+            text-align: center;
+            color: #ef4444;
+            font-size: 1.1rem;
+        }
+
+        @media (max-width: 768px) {
+            .input-group {
+                flex-direction: column;
+            }
+
+            .download-options {
+                flex-direction: column;
+            }
+
+            .back-btn {
+                top: 1rem;
+                right: 1rem;
+                padding: 0.6rem 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="ambient-light"></div>
+    <div class="grid-overlay"></div>
+
+    <button class="back-btn" onclick="window.location.href='index.html'">
+        <i class="fas fa-arrow-left"></i> Kembali
+    </button>
+
+    <div class="container">
+        <div class="header">
+            <h1><i class="fab fa-tiktok" style="color: #ff0050;"></i> Download TikTok No Watermark</h1>
+            <p>Paste link TikTok Anda dan download video tanpa watermark dengan mudah</p>
+        </div>
+
+        <div class="input-section">
+            <div class="input-group">
+                <input type="text" id="tiktokUrl" class="url-input" placeholder="Masukkan link TikTok di sini...">
+                <button class="btn paste-btn" onclick="pasteUrl()">
+                    <i class="fas fa-paste"></i> Paste
+                </button>
+            </div>
+            <div style="text-align: center;">
+                <button class="btn btn-primary" onclick="downloadTikTok()">
+                    <i class="fas fa-download"></i> Download
+                </button>
+            </div>
+        </div>
+
+        <div id="loading" class="loading" style="display: none;">
+            <i class="fas fa-spinner fa-spin"></i> Memproses video...
+        </div>
+
+        <div id="error" class="error" style="display: none;"></div>
+
+        <div id="result" class="result-section">
+            <div class="video-preview">
+                <video id="videoPlayer" controls></video>
+            </div>
+            <div class="download-options">
+                <button class="btn download-btn" id="downloadVideoBtn">
+                    <i class="fas fa-video"></i> Download Video
+                </button>
+                <button class="btn music-btn" id="downloadMusicBtn">
+                    <i class="fas fa-music"></i> Download Musik
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentData = null;
+
+        function pasteUrl() {
+            navigator.clipboard.readText().then(text => {
+                document.getElementById('tiktokUrl').value = text;
+            }).catch(err => {
+                alert('Gagal mengakses clipboard. Paste manual link TikTok Anda.');
+            });
+        }
+
+        async function downloadTikTok() {
+            const url = document.getElementById('tiktokUrl').value.trim();
+            if (!url) {
+                showError('Masukkan link TikTok terlebih dahulu!');
+                return;
+            }
+
+            if (!url.includes('tiktok.com')) {
+                showError('Link tidak valid. Pastikan link dari TikTok!');
+                return;
+            }
+
+            showLoading(true);
+            hideError();
+            hideResult();
+
+            const apis = [
+                {
+                    url: 'https://tikwm.com/api/',
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: new URLSearchParams({ url: url, hd: 1 }),
+                    successCheck: (data) => data.code === 0,
+                    dataPath: (data) => data.data
+                },
+                {
+                    url: 'https://api.vidssave.com/download',
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ url: url }),
+                    successCheck: (data) => data.success,
+                    dataPath: (data) => data.data
+                },
+                {
+                    url: 'https://ttok.com/video-downloader/?lang=en',
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: new URLSearchParams({ url: url }),
+                    successCheck: (data) => data.success || data.code === 200,
+                    dataPath: (data) => data.data || data
+                },
+                {
+                    url: 'https://ttok.com/mp3-downloader/',
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: new URLSearchParams({ url: url }),
+                    successCheck: (data) => data.success || data.code === 200,
+                    dataPath: (data) => data.data || data
+                },
+                {
+                    url: 'https://ttok.com/mp4-downloader/',
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: new URLSearchParams({ url: url }),
+                    successCheck: (data) => data.success || data.code === 200,
+                    dataPath: (data) => data.data || data
+                },
+                {
+                    url: 'https://ttok.com/photo-downloader/',
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: new URLSearchParams({ url: url }),
+                    successCheck: (data) => data.success || data.code === 200,
+                    dataPath: (data) => data.data || data
+                },
+                {
+                    url: 'https://ttok.com/viewer/',
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: new URLSearchParams({ url: url }),
+                    successCheck: (data) => data.success || data.code === 200,
+                    dataPath: (data) => data.data || data
+                },
+                {
+                    url: 'https://www.savethevideo.com/download',
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: new URLSearchParams({ url: url }),
+                    successCheck: (data) => data.success || data.code === 200,
+                    dataPath: (data) => data.data || data
+                },
+                {
+                    url: 'https://catchvideo.net/2',
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: new URLSearchParams({ url: url }),
+                    successCheck: (data) => data.success || data.code === 200,
+                    dataPath: (data) => data.data || data
+                }
+            ];
+
+            let success = false;
+
+            for (const api of apis) {
+                try {
+                    const response = await fetch(api.url, {
+                        method: api.method,
+                        headers: api.headers,
+                        body: api.body
+                    });
+
+                    const data = await response.json();
+
+                    if (api.successCheck(data)) {
+                        currentData = api.dataPath(data);
+                        showVideo(currentData);
+                        success = true;
+                        break;
+                    }
+                } catch (error) {
+                    console.error('API Error:', error);
+                    continue;
+                }
+            }
+
+            if (!success) {
+                showError('Gagal memproses video dari semua API. Coba link lain atau coba lagi nanti.');
+            }
+
+            showLoading(false);
+        }
+
+        function showLoading(show) {
+            document.getElementById('loading').style.display = show ? 'block' : 'none';
+        }
+
+        function showError(message) {
+            document.getElementById('error').textContent = message;
+            document.getElementById('error').style.display = 'block';
+        }
+
+        function hideError() {
+            document.getElementById('error').style.display = 'none';
+        }
+
+        function showVideo(data) {
+            const videoPlayer = document.getElementById('videoPlayer');
+            const downloadVideoBtn = document.getElementById('downloadVideoBtn');
+            const downloadMusicBtn = document.getElementById('downloadMusicBtn');
+
+            videoPlayer.src = data.play;
+            downloadVideoBtn.onclick = () => downloadFile(data.play, 'tiktok_video.mp4');
+            downloadMusicBtn.onclick = () => downloadFile(data.music, 'tiktok_music.mp3');
+
+            document.getElementById('result').style.display = 'block';
+        }
+
+        function hideResult() {
+            document.getElementById('result').style.display = 'none';
+        }
+
+        function downloadFile(url, filename) {
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+    </script>
+</body>
+
+</html>
